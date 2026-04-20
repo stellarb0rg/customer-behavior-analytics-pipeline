@@ -1,0 +1,23 @@
+[project]
+name = "customer-behavior-analytics-pipeline"
+version = "0.1.0"
+description = "Customer behavior analytics and experimentation pipeline for simulated product event streams."
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+behavior-pipeline = "customer_behavior_pipeline.cli:main"
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+pythonpath = ["."]
+testpaths = ["tests"]
